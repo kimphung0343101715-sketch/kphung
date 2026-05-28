@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Trang & Phong Cách - Nàng Thơ</title>
+    <style>
+        :root {
+            --primary-color: #f8bbd0;
+            --text-color: #444;
+            --accent-color: #d81b60;
+            --bg-light: #fff5f8;
+            --white: #ffffff;
+            --dark-bg: #333;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 1. BANNER */
+        .main-banner {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            background: rgba(0,0,0,0.4);
+            padding: 20px 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* 2. NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: var(--dark-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .navbar a:hover { 
+            background-color: var(--primary-color); 
+            color: var(--accent-color); 
+        }
+
+        /* 3. BỐ CỤC CONTAINER */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .side { flex: 30%; }
+
+        .main { 
+            flex: 65%; 
+            margin-left: 5%; 
+            background: var(--white); 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            min-height: 600px;
+        }
+
+        .fade-in { animation: fadeIn 0.5s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CÁC BOX SIDEBAR */
+        .side-box {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .side-box h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to right, #ffafbd, #ffc3a0);
+            padding: 15px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .img-container {
+            width: 100%;
+            margin: 15px 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .img-container img {
+            width: 100%;
+            display: block;
+            transition: 0.5s;
+        }
+        .img-container img:hover { transform: scale(1.05); }
+
+        /* GRID SẢN PHẨM (MẪU MỚI) */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .product-item {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+            background: #fff;
+        }
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        /* Giúp hình ảnh sản phẩm trong lưới có kích thước đồng đều */
+        .product-item .img-wrapper {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .product-item .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-item h4 { margin: 5px 0; color: var(--accent-color); }
+        .product-item p { font-weight: bold; color: #444; }
+
+        /* BLOG & LIÊN HỆ DECOR */
+        .contact-flex { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .contact-info { flex: 1; }
+        .blog-card { border-bottom: 1px solid #eee; padding: 15px 0; display: flex; gap: 15px; align-items: center; }
+        .blog-card img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; }
+
+        /* ĐĂNG KÝ FORM */
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 4px; }
+        .input-group input { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; }
+        .btn-submit { width: 100%; padding: 10px; background: var(--accent-color); color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+        /* FOOTER TỐI GIẢN */
+        footer { 
+            padding: 60px 20px; 
+            text-align: center; 
+            background-color: #fff0f3; 
+            color: #a64d79; 
+            margin-top: 40px;
+            border-top: 1px solid #f8bbd0;
+        }
+        footer p:first-child { font-size: 1.1rem; font-weight: 500; letter-spacing: 1px; margin-bottom: 10px; }
+        footer p:last-child { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #a64d79; }
+
+        /* CỬA SỔ CHI TIẾT SẢN PHẨM (MODAL POPUP) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            animation: fadeInModal 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 30px;
+            width: 85%;
+            max-width: 700px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .close-btn {
+            position: absolute;
+            right: 20px; top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.2s;
+        }
+        .close-btn:hover { color: var(--accent-color); }
+        .modal-body { display: flex; gap: 25px; flex-wrap: wrap; margin-top: 15px; }
+        .modal-img { flex: 1; min-width: 250px; height: 350px; overflow: hidden; border-radius: 12px; }
+        .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-info { flex: 1.2; min-width: 250px; display: flex; flex-direction: column; justify-content: center; }
+        .modal-price { font-size: 1.4rem; font-weight: bold; color: var(--accent-color); margin: 10px 0; }
+        #modalDesc { line-height: 1.6; color: #666; margin-bottom: 20px; }
+        .btn-buy { padding: 12px; background: var(--accent-color); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-buy:hover { background: #ad144b; }
+
+        @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+
+        @media screen and (max-width: 850px) {
+            .side, .main { flex: 100%; margin-left: 0; }
+            .modal-content { margin: 20% auto; width: 90%; padding: 20px; }
+            .modal-body { flex-direction: column; }
+            .modal-img { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-banner">
+        <img src="banner.jpg" alt="Banner Thời Trang">
+        <div class="banner-text">
+            <h2>BỘ SƯU TẬP 2026</h2>
+            <p>Phong cách nàng thơ dịu dàng</p>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a onclick="showContent('trangchu')">Trang chủ</a>
+        <a onclick="showContent('maumoi')">Mẫu mới</a>
+        <a onclick="showContent('blog')">Blog</a>
+        <a onclick="showContent('liên hệ')">Liên hệ</a>
+    </nav>
+
+    <div class="container">
+        <aside class="side">
+            <div class="side-box">
+                <h3>Thời tiết hôm nay</h3>
+                <div class="weather-info">
+                    <div>
+                        <p style="font-weight: bold;">Đồng Nai, VN</p>
+                        <p>Nắng nhẹ, 28°C</p>
+                    </div>
+                    <div style="font-size: 2rem;">☀️</div>
+                </div>
+            </div>
+
+            <div class="side-box">
+                <h3>Về Phụng</h3>
+                <p>Nơi chia sẻ niềm đam mê với những mẫu váy thiết kế nhẹ nhàng.</p>
+                <div class="img-container">
+                    <img src="pho2.webp" alt="Về tôi">
+                </div>
+            </div>
+
+            <div class="side-box">
+                <h3>Đăng ký</h3>
+                <form onsubmit="event.preventDefault(); alert('Đăng ký thành công!');">
+                    <div class="input-group"><label>Tên đăng nhập</label><input type="text" placeholder="Tên..."></div>
+                    <div class="input-group"><label>Email</label><input type="email" placeholder="Email..."></div>
+                    <button type="submit" class="btn-submit">Tham gia ngay</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="main" id="main-content">
+            <article class="fade-in">
+                <h2 style="color: var(--accent-color); margin-bottom: 15px;">1. Váy Voan Hoa Nhí</h2>
+                <div class="img-container"><img src="vay-hoa.jpg" alt="Váy hoa nhí" style="cursor:pointer;" onclick="openModal('Váy Voan Hoa Nhí', '450.000đ', 'vay-hoa.jpg', 'Chất liệu voan tơ Hàn Quốc mềm mại, có lớp lót dày dặn. Thích hợp cho những buổi hẹn hò lãng mạn dưới nắng hè.')"></div>
+                <p>Chiếc váy voan hoa nhí này là sự lựa chọn hoàn hảo cho những ngày nắng đẹp. Chất liệu voan mềm mại tạo cảm giác bay bổng, nhẹ nhàng trong từng bước đi của bạn.</p>
+                
+                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+
+                <h2 style="color: var(--accent-color); margin-bottom: 15px;">2. Váy Lụa Satin Sang Trọng</h2>
+                <div class="img-container"><img src="vay-lua.jpg" alt="Váy lụa" style="cursor:pointer;" onclick="openModal('Váy Lụa Satin Sang Trọng', '620.000đ', 'vay-lua.jpg', 'Chất liệu lụa satin cao cấp bóng nhẹ, co giãn thoải mái tạo đường cong quyến rũ cho nàng thơ trong các buổi tiệc tối.')"></div>
+                <p>Mẫu váy lụa satin mang đến vẻ ngoài sang trọng và tinh tế. Chất liệu lụa bóng nhẹ giúp bạn tỏa sáng trong những buổi tiệc tối hoặc sự kiện quan trọng.</p>
+            </article>
+        </main>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img id="modalImg" src="" alt="Ảnh sản phẩm">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle" style="color: var(--accent-color);"></h2>
+                    <p id="modalPrice" class="modal-price"></p>
+                    <p id="modalDesc"></p>
+                    <button class="btn-buy" onclick="alert('Cảm ơn bạn! Chức năng mua hàng đang được cập nhật.')">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Thiết kế bởi Nguyễn Thị Kim Phụng</p>
+        <p>Đam mê • Sáng tạo • Tận tâm</p>
+    </footer>
+
+    <script>
+        function showContent(page) {
+            const main = document.getElementById('main-content');
+            let content = '';
+
+            if (page === 'trangchu') {
+                content = `
+                <article class="fade-in">
+                    <h2 style="color: var(--accent-color); margin-bottom: 15px;">1. Váy Voan Hoa Nhí</h2>
+                    <div class="img-container"><img src="vay-hoa.jpg" alt="Váy hoa nhí" style="cursor:pointer;" onclick="openModal('Váy Voan Hoa Nhí', '450.000đ', 'vay-hoa.jpg', 'Chất liệu voan tơ Hàn Quốc mềm mại, có lớp lót dày dặn.')"></div>
+                    <p>Chiếc váy voan hoa nhí này là sự lựa chọn hoàn hảo cho những ngày nắng đẹp. Chất liệu voan mềm mại tạo cảm giác bay bổng, nhẹ nhàng trong từng bước đi của bạn.</p>
+                    <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+                    <h2 style="color: var(--accent-color); margin-bottom: 15px;">2. Váy Lụa Satin Sang Trọng</h2>
+                    <div class="img-container"><img src="vay-lua.jpg" alt="Váy lụa" style="cursor:pointer;" onclick="openModal('Váy Lụa Satin Sang Trọng', '620.000đ', 'vay-lua.jpg', 'Chất lụa mịn màng bóng mờ sang trọng.')"></div>
+                    <p>Mẫu váy lụa satin mang đến vẻ ngoài sang trọng và tinh tế. Chất liệu lụa bóng nhẹ giúp bạn tỏa sáng trong những buổi tiệc tối hoặc sự kiện quan trọng.</p>
+                </article>`;
+            } 
+            else if (page === 'maumoi') {
+                content = `
+                <article class="fade-in">
+                    <h2 style="color: var(--accent-color);">New Arrivals - 2026</h2>
+                    <p style="margin-bottom: 10px;">Cập nhật những mẫu thiết kế mới nhất vừa "ra lò". Bấm trực tiếp vào sản phẩm để xem chi tiết.</p>
+                    <div class="product-grid">
+                        <div class="product-item" onclick="openModal('Váy Voan Hoa Nhí', '450.000đ', 'vay-hoa.jpg', 'Chất liệu voan tơ Hàn Quốc mềm mại, họa tiết hoa nhí vintage dịu dàng.')">
+                            <div class="img-wrapper"><img src="vay-hoa.jpg"></div>
+                            <h4>Váy Voan Hoa</h4><p>450.000đ</p>
+                        </div>
+                        <div class="product-item" onclick="openModal('Váy Lụa Satin Sang Trọng', '620.000đ', 'vay-lua.jpg', 'Chất liệu lụa satin cao cấp mềm mịn, ôm dáng nhẹ nhàng quý phái.')">
+                            <div class="img-wrapper"><img src="vay-lua.jpg"></div>
+                            <h4>Váy Lụa Satin</h4><p>620.000đ</p>
+                        </div>
+                        <div class="product-item" onclick="openModal('Đầm Ren Trắng Tiểu Thư', '580.000đ', 'mau1.jpg', 'Họa tiết ren thêu tay tỉ mỉ, phong cách tiểu thư cổ điển tinh khôi.')">
+                            <div class="img-wrapper"><img src="mau1.jpg"></div>
+                            <h4>Đầm Ren Trắng</h4><p>580.000đ</p>
+                        </div>
+                        <div class="product-item" onclick="openModal('Váy Maxi Hồng Dạo Biển', '490.000đ', 'mau2.jpg', 'Thiết kế maxi dài thướt tha, chất voan nhẹ mát thích hợp đi du lịch dạo biển.')">
+                            <div class="img-wrapper"><img src="mau2.jpg"></div>
+                            <h4>Váy Maxi Hồng</h4><p>490.000đ</p>
+                        </div>
+                        <div class="product-item" onclick="openModal('Váy Cổ Vuông Cổ Điển', '520.000đ', 'mau3.jpg', 'Cổ vuông tôn dáng xương quai xanh thanh mảnh, chất vải dày dặn đứng form.')">
+                            <div class="img-wrapper"><img src="mau3.jpg"></div>
+                            <h4>Váy Cổ Vuông</h4><p>520.000đ</p>
+                        </div>
+                        <div class="product-item" onclick="openModal('Set Áo Váy Hiện Đại', '750.000đ', 'mau4.jpg', 'Sự kết hợp hoàn hảo giữa áo kiểu thanh lịch và chân váy xếp ly thời thượng.')">
+                            <div class="img-wrapper"><img src="mau4.jpg"></div>
+                            <h4>Set Áo Váy</h4><p>750.000đ</p>
+                        </div>
+                    </div>
+                </article>`;
+            }
+            else if (page === 'blog') {
+                content = `
+                <article class="fade-in">
+                    <h2 style="color: var(--accent-color);">Góc Tâm Tình & Xu Hướng</h2>
+                    <p>Nơi Phụng chia sẻ về cách phối đồ và những câu chuyện thời trang.</p>
+                    <div class="blog-card">
+                        <img src="blog1.jpg" alt="blog">
+                        <div>
+                            <h4 style="color:var(--accent-color)">Cách chọn váy voan cho nàng dáng người tròn</h4>
+                            <p style="font-size:0.85rem">Những họa tiết nhí sẽ giúp bạn trông thon gọn và thanh thoát hơn rất nhiều...</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="blog2.jpg" alt="blog">
+                        <div>
+                            <h4 style="color:var(--accent-color)">Tông màu Pastel: Sức hút không bao giờ lỗi mốt</h4>
+                            <p style="font-size:0.85rem">Mùa hè 2026 chứng kiến sự lên ngôi của màu xanh mint và hồng khói...</p>
+                        </div>
+                    </div>
+                </article>`;
+            }
+            else if (page === 'liên hệ') {
+                content = `
+                <article class="fade-in">
+                    <h2 style="color: var(--accent-color);">Kết Nối Cùng Phụng</h2>
+                    <div class="contact-flex">
+                        <div class="contact-info">
+                            <p>📍 <b>Cửa hàng:</b> 123 Đường Fashion, Biên Hòa, Đồng Nai</p>
+                            <p>📞 <b>Zalo/SĐT:</b> 0909 123 4xx</p>
+                        </div>
+                    </div>
+                </article>`;
+            }
+
+            main.innerHTML = content;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // CÁC HÀM XỬ LÝ MODAL (MỞ / ĐÓNG)
+        function openModal(title, price, imgSrc, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalDesc').innerText = description;
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Đóng khi click ra vùng ngoài hộp thoại
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

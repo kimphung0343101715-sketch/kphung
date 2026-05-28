@@ -1,0 +1,287 @@
+/* 1. THIẾT LẬP BIẾN MÀU SẮC VÀ CƠ BẢN */
+:root {
+    --primary-color: #f8bbd0; /* Hồng nhạt */
+    --text-color: #444;       /* Xám đậm cho chữ */
+    --accent-color: #d81b60;  /* Hồng đậm điểm nhấn */
+    --bg-light: #fff5f8;      /* Nền trang hồng cực nhạt */
+    --white: #ffffff;
+    --dark-bg: #333;          /* Màu nền thanh menu */
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* 2. BANNER CHÍNH */
+.main-banner {
+    width: 100%;
+    height: 400px; /* Độ cao phù hợp theo tư vấn */
+    overflow: hidden;
+    position: relative;
+}
+
+.main-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Banner cần tràn khung để đẹp */
+}
+
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 20px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+/* 3. THANH ĐIỀU HƯỚNG (NAVBAR) */
+.navbar {
+    display: flex;
+    justify-content: center;
+    background-color: var(--dark-bg);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.navbar a:hover { 
+    background-color: var(--primary-color); 
+    color: var(--accent-color); 
+}
+
+/* 4. BỐ CỤC CHÍNH (CONTAINER) */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px; /* Độ rộng tối đa để web không bị loãng */
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Sidebar bên trái */
+.side { 
+    flex: 30%; 
+}
+
+/* Nội dung chính bên phải */
+.main { 
+    flex: 65%; 
+    margin-left: 5%; 
+    background: var(--white); 
+    padding: 30px; 
+    border-radius: 20px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    min-height: 600px;
+}
+
+/* 5. CÁC THÀNH PHẦN SIDEBAR */
+.side-box {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.side-box h3 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+}
+
+.weather-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to right, #ffafbd, #ffc3a0);
+    padding: 15px;
+    border-radius: 12px;
+    color: white;
+}
+
+/* 6. QUAN TRỌNG: XỬ LÝ HÌNH ẢNH SẢN PHẨM TRANG CHỦ */
+.img-container {
+    width: 100%;
+    max-height: 500px; /* Thu nhỏ chiều cao ảnh vay-hoa.jpg */
+    background-color: #fcf2f5; /* Nền hồng nhạt bổ trợ khoảng trống */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Đảm bảo không mất góc, hiện toàn bộ váy */
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+
+.img-container img:hover {
+    transform: scale(1.02);
+}
+
+/* 7. GRID SẢN PHẨM (TAB MẪU MỚI) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-item {
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    background: #fff;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.product-item .img-wrapper {
+    width: 100%;
+    height: 250px; /* Kích thước đồng đều cho danh sách mẫu mới */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+}
+
+.product-item .img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 8. CỬA SỔ CHI TIẾT SẢN PHẨM (MODAL) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 8% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 750px;
+    border-radius: 20px;
+    position: relative;
+    animation: fadeIn 0.3s;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.modal-body {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.modal-img {
+    flex: 1;
+    min-width: 250px;
+    height: 400px;
+    background: #fcf2f5;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.modal-img img {
+    height: 100%;
+    width: auto;
+    object-fit: contain; /* Giữ nguyên dáng váy trong cửa sổ xem */
+}
+
+.modal-info {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 9. NÚT BẤM VÀ FORM */
+.btn-submit, .btn-buy {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover, .btn-buy:hover {
+    background: #ad144b;
+}
+
+/* 10. FOOTER */
+footer { 
+    padding: 60px 20px; 
+    text-align: center; 
+    background-color: #fff0f3; 
+    color: #a64d79; 
+    margin-top: 40px;
+    border-top: 1px solid #f8bbd0;
+}
+
+/* 11. HIỆU ỨNG VÀ RESPONSIVE */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media screen and (max-width: 850px) {
+    .side, .main { flex: 100%; margin-left: 0; }
+    .modal-content { margin: 15% auto; }
+    .modal-body { flex-direction: column; }
+}
